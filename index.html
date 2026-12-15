@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hvor skal vi hen?</title>
+<meta name="claude:search" content="Et interaktivt invitationskort med en gåde om en hemmelig rejse. Man læser et lille vers, får ledetråde én ad gangen og gætter byen; det rigtige svar afslører et boardingkort med konfetti. Solnedgang over havet med palme og hvide huse øverst, hvidt kort nedenunder. Når gåden er løst, spiller spansk guitarmusik med kastagnetter og klokkespil i ring, til man stopper den, mens fyrværkeri springer rundt om kortet. Nederst kan billetten rives af og vendes, så en personlig hilsen kommer frem. Ligner en skattejagt eller en rejsegave-invitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Caveat:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b4c7d,#061a2e);--card:light-dark(#fff,#0f2741);--ink:light-dark(#14233a,#eef3fa);--mute:light-dark(#5a6678,#a3b3c8);--line:light-dark(#e4e8ef,#24425f);--pink:light-dark(#d4296f,#ff5c9a);--sun:#ffb42e;--sky1:light-dark(#f2606b,#1c2b52);--sky2:light-dark(#ffc56b,#e07f5c);--sunc:light-dark(#fff3cf,#ffd58a);--sea1:light-dark(#2a7dbd,#16406b);--sea2:light-dark(#0b4c7d,#061a2e);--hill1:light-dark(#e9a195,#5b4466);--hill2:light-dark(#c9655f,#3b2d4d);--house:light-dark(#fffaf3,#d9d3e6);--sand:light-dark(#f4c98c,#6d5643);--leaf:light-dark(#2e7a4e,#1e4a3a);--trunk:light-dark(#8a5a3b,#4a3428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:#fff;font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scene{height:clamp(250px,48vh,460px);position:relative;overflow:hidden}
+.scene svg{display:block;width:100%;height:100%}
+.fly{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+</style>
+<header class="scene" aria-hidden="true">
+<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".45">
+    <ellipse cx="640" cy="90" rx="70" ry="14"/><ellipse cx="600" cy="80" rx="40" ry="12"/>
+    <ellipse cx="190" cy="120" rx="60" ry="11"/><ellipse cx="225" cy="111" rx="34" ry="10"/>
+  </g>
+  <circle cx="545" cy="275" r="118" fill="var(--sunc)" opacity=".22"/>
+  <circle cx="545" cy="275" r="72" fill="var(--sunc)"/>
+  <g transform="translate(150 0)">
+  <path d="M-160 286V230C-110 222-50 206 0 214C60 190 110 198 160 220C210 178 272 172 322 214C362 240 404 258 446 286Z" fill="var(--hill1)"/>
+  <path d="M-160 286V262C-100 254-40 246 0 250C60 230 130 226 200 244C250 256 292 270 326 286Z" fill="var(--hill2)"/>
+  <g fill="var(--house)">
+    <rect x="36" y="238" width="26" height="22"/><rect x="66" y="230" width="20" height="30"/><rect x="90" y="236" width="30" height="24"/>
+    <rect x="124" y="228" width="24" height="30"/><rect x="152" y="236" width="28" height="22"/><rect x="184" y="242" width="22" height="18"/>
+    <rect x="210" y="248" width="28" height="16"/><rect x="242" y="256" width="20" height="12"/>
+    <rect x="131" y="206" width="11" height="24"/><path d="M129 207Q136.5 194 144 207Z"/>
+    <rect x="-20" y="250" width="22" height="14"/><rect x="-60" y="256" width="26" height="12"/>
+  </g>
+  <g fill="#d0613f"><rect x="36" y="235" width="26" height="4"/><rect x="90" y="233" width="30" height="4"/><rect x="152" y="233" width="28" height="4"/><rect x="210" y="245" width="28" height="4"/></g>
+  <g fill="#2a3b5c" opacity=".7"><rect x="44" y="245" width="5" height="7"/><rect x="73" y="238" width="5" height="7"/><rect x="100" y="243" width="5" height="7"/><rect x="132" y="236" width="5" height="7"/><rect x="161" y="242" width="5" height="7"/><rect x="134" y="213" width="5" height="7"/><rect x="219" y="252" width="5" height="6"/></g>
+  </g>
+  <rect y="285" width="800" height="135" fill="url(#sea)"/>
+  <g fill="var(--sunc)" opacity=".55">
+    <rect x="485" y="294" width="120" height="5" rx="2.5"/><rect x="503" y="310" width="84" height="4" rx="2"/><rect x="519" y="325" width="52" height="4" rx="2"/><rect x="531" y="340" width="28" height="3" rx="1.5"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round">
+    <path d="M380 318q14-6 28 0t28 0"/><path d="M690 340q14-6 28 0t28 0"/><path d="M430 372q14-6 28 0t28 0"/><path d="M660 392q14-6 28 0"/>
+  </g>
+  <path d="M-200 420V360C-80 350 0 346 130 350C240 338 330 350 410 378C450 392 472 408 482 420Z" fill="var(--sand)"/>
+  <g transform="translate(110 0)">
+  <path d="M112 388C118 330 128 290 150 252" fill="none" stroke="var(--trunk)" stroke-width="11" stroke-linecap="round"/>
+  <g fill="var(--leaf)">
+    <path d="M150 250Q195 222 242 248Q197 236 152 257Z"/><path d="M150 250Q192 255 218 298Q186 266 148 257Z"/>
+    <path d="M150 250Q104 220 60 250Q103 235 148 257Z"/><path d="M150 250Q108 258 86 302Q114 266 152 257Z"/>
+    <path d="M150 250Q160 204 202 194Q169 214 155 253Z"/><path d="M150 250Q128 204 90 198Q127 218 147 254Z"/>
+  </g>
+  <g fill="#6b3e26"><circle cx="146" cy="258" r="5"/><circle cx="155" cy="259" r="5"/></g>
+  </g>
+  <g transform="translate(360 96) rotate(-7)">
+    <g class="fly">
+      <path d="M-24 4C-80 14-140 30-190 30" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 9" stroke-linecap="round" opacity=".85"/>
+      <path d="M-18 4L-27-11H-20L-9 2Z" fill="#fff"/>
+      <path d="M-22 3C-10-3 18-6 31-4C37-3 37 2 31 3L-18 9Z" fill="#fff"/>
+      <path d="M2 0L-11-17H-3L15-1Z" fill="#eef0f6"/>
+      <path d="M4 5L-7 19H1L17 5Z" fill="#dfe3ec"/>
+    </g>
+  </g>
+</svg>
+</header>
+
+<style>
+main{max-width:580px;margin:-110px auto 0;padding:0 16px 56px;position:relative;z-index:1}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+h1,h2{font:400 clamp(36px,8.5vw,52px)/1.05 Shrikhand,Georgia,serif;margin:0 0 14px;color:var(--pink)}
+.vers{font-size:17px;color:var(--mute);margin:0 0 24px;font-style:italic}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--mute);font-weight:500}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--sun)}
+ol{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:14px}
+li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;font-size:17px}
+li svg{margin-top:2px}
+li.new{animation:pop .45s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 180px;font-size:16px;padding:12px 14px;min-height:50px;border:2px solid var(--line);border-radius:14px;background:transparent;color:inherit}
+input:focus{border-color:var(--pink);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--pink);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.ghost{width:100%;margin-top:10px;background:transparent;color:var(--ink);border:2px solid var(--line)}
+.ghost:disabled{opacity:.6;cursor:default}
+#svar{min-height:1.6em;margin:12px 0 0;font-weight:500;color:var(--pink)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+</style>
+<main>
+<section class="card" id="gaade">
+  <h1>Hvor skal vi hen?</h1>
+  <p class="vers">Kære Musse, nu skal du gætte:<br>Hvor går turen hen? Lad mig lette<br>lidt på sløret – spor for spor –<br>til den by, hvor solen bor.</p>
+  <div class="prog"><div class="dots" id="dots"></div><span id="taeller">Spor 1 af 5</span></div>
+  <ol id="spor"></ol>
+  <label for="gaet">Dit gæt</label>
+  <form id="form" autocomplete="off">
+    <input id="gaet" name="gaet" placeholder="Skriv en by…" enterkeyhint="go">
+    <button class="btn" type="submit">Gæt</button>
+  </form>
+  <p id="svar" aria-live="polite"></p>
+  <button class="btn ghost" id="mere" type="button">Giv mig et spor til</button>
+</section>
+
+<style>
+.pass{display:none}
+.pass.vis{display:block;animation:land .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes land{from{opacity:0;transform:translateY(40px) rotate(-3deg)}}
+.ptop{background:var(--pink);color:#fff;border-radius:22px 22px 0 0;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.pbody{background:var(--card);color:var(--ink);padding:clamp(20px,5vw,32px)}
+.pbody p{margin:0 0 22px;font-size:17px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.route div:last-child{text-align:right}
+.code{font:400 clamp(40px,12vw,62px)/1 Shrikhand,Georgia,serif;color:var(--ink)}
+.city{font-size:14px;color:var(--mute)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:24px 0 0}
+dt{font-size:13px;color:var(--mute)}
+dd{margin:2px 0 0;font-weight:600;font-size:16px}
+.perf{height:24px;background:radial-gradient(circle at 0 50%,transparent 12px,var(--card) 13px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 12px,var(--card) 13px) right/51% 100% no-repeat;position:relative}
+.perf::after{content:"";position:absolute;left:22px;right:22px;top:11px;border-top:2px dashed var(--line)}
+.pass.revet .perf{clip-path:polygon(0 0,100% 0,100.00% 10.7px,97.50% 18.3px,95.00% 10.8px,92.50% 17.0px,90.00% 10.4px,87.50% 18.9px,85.00% 9.6px,82.50% 16.6px,80.00% 11.4px,77.50% 17.3px,75.00% 11.1px,72.50% 17.9px,70.00% 10.5px,67.50% 19.5px,65.00% 10.1px,62.50% 17.7px,60.00% 10.1px,57.50% 18.4px,55.00% 10.3px,52.50% 17.6px,50.00% 11.7px,47.50% 17.5px,45.00% 11.2px,42.50% 19.2px,40.00% 9.8px,37.50% 16.7px,35.00% 10.2px,32.50% 18.8px,30.00% 11.3px,27.50% 17.2px,25.00% 10.5px,22.50% 17.0px,20.00% 10.9px,17.50% 16.6px,15.00% 11.6px,12.50% 19.2px,10.00% 12.4px,7.50% 18.7px,5.00% 12.4px,2.50% 16.6px,0.00% 10.4px)}
+.pass.revet .perf::after{display:none}
+.riv{transition:transform .6s cubic-bezier(.3,.7,.4,1);perspective:1400px}
+.riv.revet{transform:translateY(30px) rotate(-3deg)}
+.kort{display:grid;transform-style:preserve-3d;transition:transform .9s ease .5s}
+.riv.revet .kort{transform:rotateY(180deg)}
+.forside,.bagside{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 0 22px 22px;padding:10px clamp(20px,5vw,32px) clamp(20px,5vw,30px)}
+.forside{background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.forside svg{display:block;width:100%;height:56px}
+.forside .btn{width:100%}
+.hint{font-size:14px;color:var(--mute);text-align:center}
+.bagside{transform:rotateY(180deg);background:light-dark(#ffeef4,#2e1d36);color:var(--ink);padding-top:26px}
+.riv.revet .forside,.riv.revet .bagside{clip-path:polygon(0.00% 6.2px,2.50% 0.0px,5.00% 6.7px,7.50% 0.0px,10.00% 5.7px,12.50% 0.0px,15.00% 8.3px,17.50% 0.9px,20.00% 7.8px,22.50% 0.0px,25.00% 7.1px,27.50% 0.0px,30.00% 6.0px,32.50% 0.0px,35.00% 6.1px,37.50% 1.3px,40.00% 8.0px,42.50% 0.9px,45.00% 7.9px,47.50% 0.0px,50.00% 6.4px,52.50% 0.4px,55.00% 7.7px,57.50% 1.1px,60.00% 8.1px,62.50% 0.0px,65.00% 7.3px,67.50% 0.5px,70.00% 7.0px,72.50% 0.0px,75.00% 6.9px,77.50% 0.0px,80.00% 8.3px,82.50% 1.1px,85.00% 7.1px,87.50% 0.0px,90.00% 8.2px,92.50% 0.2px,95.00% 8.1px,97.50% 1.0px,100.00% 7.0px,100% 100%,0 100%)}
+.haand{font:500 clamp(23px,5.5vw,27px)/1.3 Caveat,"Comic Sans MS",cursive;margin:0 0 10px}
+.sign{font:700 clamp(26px,6vw,30px)/1.2 Caveat,"Comic Sans MS",cursive;color:var(--pink);margin:16px 0 0}
+.bagside:focus{outline:none}
+.under{display:grid;gap:10px;margin-top:52px}
+.under .lys{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.igen{display:block;margin:6px auto 0;background:none;border:0;color:rgba(255,255,255,.8);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
+#kon,#fyr{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#fyr{z-index:0}
+</style>
+<section class="pass" id="pass" aria-live="polite"></section>
+</main>
+<canvas id="fyr" aria-hidden="true"></canvas>
+<canvas id="kon" aria-hidden="true"></canvas>
+
+<template id="tpl">
+  <div class="ptop"><span>Boardingkort</span><span>Fly KYS 001</span></div>
+  <div class="pbody">
+    <h2 id="afsl" tabindex="-1" data-k="h"></h2>
+    <p>Pak solbriller, badetøj og dit bedste smil. Resten har jeg styr på.</p>
+    <div class="route">
+      <div><div class="code">DK</div><div class="city">Det grå Danmark</div></div>
+      <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--sun)" d="M21 15.5v-2l-8-5V3.2a1.5 1.5 0 0 0-3 0v5.3l-8 5v2l8-2.5v5.4l-2 1.6V22l3.5-1 3.5 1v-1.5L13 18.9v-5.4z" transform="rotate(90 12 12)"/></svg>
+      <div><div class="code" data-k="c"></div><div class="city" data-k="by"></div></div>
+    </div>
+    <dl>
+      <div><dt>Passager</dt><dd>Dig – og mig</dd></div>
+      <div><dt>Sæde</dt><dd>Ved siden af mig</dd></div>
+      <div><dt>Afgang</dt><dd>Snart – detaljer følger</dd></div>
+      <div><dt>Bagage</dt><dd>Solbriller og godt humør</dd></div>
+    </dl>
+  </div>
+  <div class="perf"></div>
+  <div class="riv" id="riv">
+    <div class="kort">
+      <div class="forside">
+        <svg id="stregkode" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <button class="btn" id="hilsen" type="button">Hilsen fra kæresten</button>
+        <span class="hint">Tryk, og riv billetten af</span>
+      </div>
+      <div class="bagside" id="bag" tabindex="-1">
+        <p class="haand">Kære Musse,</p>
+        <p class="haand">Der er ingen, jeg hellere vil dele solnedgange, cerveza og lækker mad med ved havet, end dig. Jeg glæder mig til at komme afsted – bare os to.</p>
+        <p class="sign">Kærlig hilsen, kæresten</p>
+      </div>
+    </div>
+  </div>
+  <div class="under">
+    <button class="btn lys" id="melodi" type="button">Spil musikken</button>
+    <a class="btn" data-k="sp">Hør Helmigs sang på Spotify</a>
+    <button class="igen" id="igen" type="button">Se gåden igen</button>
+  </div>
+</template>
+<script>
+{
+const spor=[
+  "Jeg ligger i Andalusien, helt nede ved Middelhavet – og her skinner solen det meste af året, også når Danmark er gråt.",
+  "En af verdens mest berømte malere blev født her i 1881. Senere malede han ansigter med begge øjne på samme side af hovedet.",
+  "Antonio Banderas – ja, Zorro selv – kalder mig sin hjemby.",
+  "I Danmark kender du også mit navn fra isdisken: rom og rosiner.",
+  "Thomas Helmig har givet mig en hel sang, opkaldt efter mig – og i den siger han godnat til mig."
+];
+const PASS="1Dhv9yehwTaUPMIOOnNlL0SgnPdPp1OAWV/2hQkedNA4GqPXq/333P9s6zT36x0jyiByjOVlUxqSzUG7xWJ9V9Kj1nmeASliIv7a3Nr1Nj6K88JEXN/kgtgh4jHVhx8093ibJhih5vlFo8pSAbiGtW/1VIHw2gD5HrcDuzeztgXZC1vZHg2d1jVwJw==";
+const naer={
+  sevilla:"Rigtig region! Men tænk på en by helt ude ved stranden.",seville:"Rigtig region! Men tænk på en by helt ude ved stranden.",
+  granada:"Rigtig region! Men tænk på en by helt ude ved stranden.",cordoba:"Rigtig region! Men tænk på en by helt ude ved stranden.",
+  cadiz:"Varmt! Rigtig region og ved havet – men længere mod øst, ved Middelhavet.",
+  marbella:"Uhh, meget varmt! Men kør lidt længere mod øst – til den store by.",puertobanus:"Uhh, meget varmt! Men kør lidt længere mod øst – til den store by.",
+  torremolinos:"Lige i nabolaget! Men jeg tænker på den store by.",fuengirola:"Lige i nabolaget! Men jeg tænker på den store by.",benalmadena:"Lige i nabolaget! Men jeg tænker på den store by.",nerja:"Lige i nabolaget! Men jeg tænker på den store by.",estepona:"Lige i nabolaget! Men jeg tænker på den store by.",mijas:"Lige i nabolaget! Men jeg tænker på den store by.",
+  barcelona:"Forkert kyst – vi skal meget længere sydpå.",
+  madrid:"Der er ingen strand i Madrid. Prøv igen!",
+  mallorca:"Det er ikke en ø, vi skal til.",palma:"Det er ikke en ø, vi skal til.",ibiza:"Det er ikke en ø, vi skal til.",tenerife:"Det er ikke en ø, vi skal til.",grancanaria:"Det er ikke en ø, vi skal til.",lanzarote:"Det er ikke en ø, vi skal til.",
+  valencia:"Varmere… men længere sydpå!",alicante:"Varmere… men længere sydpå!",benidorm:"Varmere… men længere sydpå!",
+  spanien:"Ja, Spanien! Men hvilken by?",spain:"Ja, Spanien! Men hvilken by?",espana:"Ja, Spanien! Men hvilken by?",
+  andalusien:"Rigtig region! Men hvilken by?",andalucia:"Rigtig region! Men hvilken by?",
+  costadelsol:"Rigtig kyst! Men hvilken by?",solkysten:"Rigtig kyst! Men hvilken by?",
+  portugal:"Tæt på – men forkert land.",lissabon:"Tæt på – men forkert land.",algarve:"Tæt på – men forkert land.",faro:"Tæt på – men forkert land.",
+  aarhus:"Nej, nej – vi skal væk fra det grå Danmark!",arhus:"Nej, nej – vi skal væk fra det grå Danmark!",københavn:"Nej, nej – vi skal væk fra det grå Danmark!",kbh:"Nej, nej – vi skal væk fra det grå Danmark!",danmark:"Nej, nej – vi skal væk fra det grå Danmark!",
+  picasso:"Han er et spor – ikke en by!",banderas:"Han er et spor – ikke en by!",zorro:"Han er et spor – ikke en by!",
+  helmig:"Godt tænkt – men hvad synger han om?",thomashelmig:"Godt tænkt – men hvad synger han om?"
+};
+const svarListe=["Nej, desværre – prøv igen!","Koldt! Måske kan et spor mere hjælpe?","Ikke helt. Læs sporene igen.","Nej – men jeg kan godt lide dit gæt.","Forkert! Men du er sød, når du tænker."];
+const sol='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="6" fill="var(--sun)"/><g stroke="var(--sun)" stroke-width="2.2" stroke-linecap="round"><path d="M13 2v3M13 21v3M2 13h3M21 13h3M5.2 5.2l2.1 2.1M18.7 18.7l2.1 2.1M5.2 20.8l2.1-2.1M18.7 7.3l2.1-2.1"/></g></svg>';
+const $=id=>document.getElementById(id);
+const gaade=$("gaade"),pass=$("pass"),liste=$("spor"),dots=$("dots"),taeller=$("taeller"),svar=$("svar"),mere=$("mere"),input=$("gaet");
+let vist=1,forkert=0;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zæø]/g,"");
+
+function aabn(n){
+  let x=0x811c9dc5;
+  for(const ch of n){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0}
+  if(!x)x=1;
+  const bin=atob(PASS),u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;u[i]=bin.charCodeAt(i)^(x&255)}
+  try{return new TextDecoder("utf-8",{fatal:true}).decode(u)}catch(e){return ""}
+}
+
+function tegn(ny){
+  liste.innerHTML=spor.slice(0,vist).map((t,i)=>`<li class="${ny&&i===vist-1?"new":""}">${sol}<span>${t}</span></li>`).join("");
+  dots.innerHTML=spor.map((_,i)=>`<i class="${i<vist?"on":""}"></i>`).join("");
+  taeller.textContent=`Spor ${vist} af ${spor.length}`;
+  const sidst=vist>=spor.length;
+  mere.disabled=sidst;
+  mere.textContent=sidst?"Ikke flere spor – du kan godt!":"Giv mig et spor til";
+}
+
+function stregkode(){
+  const svg=$("stregkode");if(!svg)return;let x=0,s=7,r="";
+  const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  while(x<400){const w=1+Math.floor(rnd()*4);if(rnd()>.35)r+=`<rect x="${x}" y="0" width="${w}" height="56" fill="currentColor"/>`;x+=w+1}
+  svg.setAttribute("viewBox","0 0 400 56");svg.innerHTML=r;
+}
+
+/* Musik: original spansk guitar, kastagnetter og klokkespil – spiller i ring */
+let ctx=null,lyd=null,data=null,kilde=null;
+const knap=t=>{const m=$("melodi");if(m)m.textContent=t};
+function lavMusik(sr){
+  const beat=.4,total=Math.round(64*beat*sr),b=new Float32Array(total);
+  const hz=m=>440*2**((m-69)/12);
+  function pluk(t,m,a,dur,lys){
+    const N=Math.max(2,Math.round(sr/hz(m))),L=Math.floor(dur*sr),d=new Float32Array(N),fade=Math.floor(.05*sr);
+    for(let i=0;i<N;i++)d[i]=Math.random()*2-1;
+    if(!lys)for(let i=1;i<N;i++)d[i]=.5*(d[i]+d[i-1]);
+    let k=0,j=Math.floor(t*sr)%total;
+    for(let i=0;i<L;i++){const c=d[k],k2=k+1===N?0:k+1;d[k]=.5*(c+d[k2])*.997;b[j]+=c*a*(i>L-fade?(L-i)/fade:1);k=k2;if(++j===total)j=0}
+  }
+  function klokke(t,m,a){
+    const f=2*Math.PI*hz(m)/sr,L=Math.floor(.9*sr),k1=Math.exp(-1/(.3*sr)),k2=Math.exp(-1/(.12*sr));
+    let e1=a,e2=.3*a,j=Math.floor(t*sr)%total;
+    for(let i=0;i<L;i++){b[j]+=e1*Math.sin(f*i)+e2*Math.sin(2*f*i);e1*=k1;e2*=k2;if(++j===total)j=0}
+  }
+  function klak(t,a){
+    const L=Math.floor(.03*sr),k1=Math.exp(-1/(.006*sr));
+    let p=0,e=a,j=Math.floor(t*sr)%total;
+    for(let i=0;i<L;i++){const x=Math.random()*2-1;b[j]+=(x-p)*e;p=x;e*=k1;if(++j===total)j=0}
+  }
+  const akk={am:[45,52,57,60,64],g:[43,50,55,59,62],f:[41,48,53,57,60],e:[40,47,52,56,59,64],A:[45,52,57,61,64,69],D:[50,57,62,66]};
+  const pling={am:[81,84,88,93],g:[79,83,86,91],f:[77,81,84,89],e:[76,80,83,88],A:[81,85,88,93],D:[78,81,86,90]};
+  const gang=["A","D","e","A","am","g","f","e","am","g","f","e","f","g","f","e"];
+  const tone=[
+    [[73,0],[76,.5],[81,1],[80,2],[76,2.5],[73,3]],
+    [[74,0],[78,.5],[81,1],[78,2],[74,3]],
+    [[76,0],[80,.5],[83,1],[81,2],[80,2.5],[78,3]],
+    [[81,0],[76,1],[73,2],[69,3]],
+    [[76,0],[74,1],[72,1.5],[71,2],[72,2.5],[76,3]],
+    [[74,0],[71,1],[67,1.5],[71,2.5],[74,3]],
+    [[72,0],[69,.5],[72,1],[77,2],[76,3]],
+    [[76,0],[77,.5],[76,1],[74,1.5],[72,2],[71,2.5],[68,3]],
+    [[81,0],[79,.5],[76,1],[72,2],[76,2.5],[81,3]],
+    [[79,0],[74,1],[71,1.5],[74,2.5],[79,3]],
+    [[77,0],[72,.5],[69,1],[72,2],[77,3]],
+    [[76,0],[80,1],[83,2],[80,3]],
+    [[69,0],[72,.5],[77,1],[76,2],[72,3]],
+    [[71,0],[74,.5],[79,1],[77,2],[74,3]],
+    [[72,0],[69,1],[72,1.5],[77,2],[76,3]],
+    [[76,0],[77,.5],[80,1],[77,1.5],[76,2],[74,2.5],[71,3]]
+  ];
+  const rytme=[[0,0],[1,0],[1.5,1],[2.5,1],[3,0]];
+  const strum=(t,ak,op,a)=>(op?ak.slice(-4).reverse():ak).forEach((m,i)=>pluk(t+i*.018,m,a,1.1,false));
+  gang.forEach((ak,bar)=>{
+    const t0=bar*4*beat;
+    rytme.forEach(([bt,op])=>strum(t0+bt*beat,akk[ak],op,op?.1:.14));
+    tone[bar].forEach(([m,bt])=>pluk(t0+bt*beat,m,.3,1.2,true));
+    [0,1,2,3].forEach(bt=>klak(t0+bt*beat,.3));
+    if(bar<4||bar>=8)[0,1,2,3,2,1,2,1].forEach((n,i)=>klokke(t0+i*.5*beat,pling[ak][n],.06));
+    if(bar%4===3)[3.25,3.5,3.75].forEach(bt=>klak(t0+bt*beat,.3));
+  });
+  const D=Math.floor(.19*sr);
+  for(let i=0;i<total;i++)b[i]+=b[(i-D+total)%total]*.22;
+  let pk=0;for(let i=0;i<total;i++)pk=Math.max(pk,Math.abs(b[i]));
+  const k=.8/(pk||1);for(let i=0;i<total;i++)b[i]*=k;
+  return b;
+}
+function rivelyd(){
+  try{
+    ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();
+    const sr=ctx.sampleRate,L=Math.floor(.45*sr),buf=ctx.createBuffer(1,L,sr),d=buf.getChannelData(0);
+    let p=0,g=0;
+    for(let i=0;i<L;i++){if(Math.random()<.004)g=.4+Math.random()*.6;g*=.9985;const x=Math.random()*2-1;d[i]=(x-p)*g*.5*(1-i/L);p=x}
+    const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);s.start();
+  }catch(e){}
+}
+function stop(){if(kilde){try{kilde.stop()}catch(e){}kilde=null}knap("Spil musikken")}
+function spil(){
+  try{
+    try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+    ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+    ctx.resume();
+    if(!lyd){data=data||lavMusik(44100);lyd=ctx.createBuffer(1,data.length,44100);lyd.getChannelData(0).set(data)}
+    stop();
+    kilde=ctx.createBufferSource();kilde.buffer=lyd;kilde.loop=true;kilde.connect(ctx.destination);
+    kilde.start();knap("Stop musikken");
+  }catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{if(!ctx||!kilde)return;document.hidden?ctx.suspend():ctx.resume()});
+input.addEventListener("focus",()=>setTimeout(()=>{if(!data)data=lavMusik(44100)},400),{once:true});
+
+/* Fyrværkeri ved siden af og over boardingkortet */
+const fyr=(()=>{
+  const c=$("fyr"),x=c.getContext("2d"),farver=["#ffb42e","#ff5c9a","#ffffff","#6cc5ff","#ff8a5c","#ffe08a"];
+  const tilf=a=>a[Math.floor(Math.random()*a.length)];
+  let W=0,H=0,raketter=[],gnister=[],koer=false,sidst=0,naeste=0,start=0,raf=0;
+  function str(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  addEventListener("resize",()=>{if(koer)str()});
+  function maal(){
+    const r=pass.getBoundingClientRect(),v=r.left,h=W-r.right,o=[];
+    if(v>=110)o.push(()=>({x:16+Math.random()*(v-32),y:H*(.1+Math.random()*.6)}));
+    if(h>=110)o.push(()=>({x:r.right+16+Math.random()*(h-32),y:H*(.1+Math.random()*.6)}));
+    if(r.top>140)o.push(()=>({x:W*(.1+Math.random()*.8),y:30+Math.random()*(r.top-90)}));
+    if(v<110)o.push(()=>({x:Math.random()<.5?Math.random()*24:W-Math.random()*24,y:H*(.15+Math.random()*.7)}));
+    return tilf(o)();
+  }
+  function affyr(){const m=maal();raketter.push({x:m.x+(Math.random()-.5)*40,y:H+10,tx:m.x,ty:m.y,f:tilf(farver)})}
+  function boom(r){
+    const n=70+Math.floor(Math.random()*40),s=Math.min(W,H)/700*(2.6+Math.random()*2),f2=Math.random()<.4?tilf(farver):r.f;
+    for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.1,sp=s*(.5+Math.random()*.6);gnister.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:0,L:55+Math.random()*40,f:i%2?r.f:f2})}
+  }
+  function trin(t){
+    if(!koer)return;
+    const k=Math.min(3,(t-sidst)/16.7||1);sidst=t;
+    if(t>naeste){affyr();naeste=t+(t-start<5000?300:650+Math.random()*700)}
+    x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.22)";x.fillRect(0,0,W,H);
+    x.globalCompositeOperation="lighter";x.lineCap="round";
+    raketter=raketter.filter(r=>{const py=r.y;r.y-=H/75*k;r.x+=(r.tx-r.x)*.04*k;x.globalAlpha=1;x.strokeStyle=r.f;x.lineWidth=2;x.beginPath();x.moveTo(r.x,py+8);x.lineTo(r.x,r.y);x.stroke();if(r.y<=r.ty){boom(r);return false}return true});
+    const dr=.985**k;
+    gnister=gnister.filter(g=>{const px=g.x,py=g.y;g.vx*=dr;g.vy=g.vy*dr+.045*k;g.x+=g.vx*k;g.y+=g.vy*k;g.l+=k;const a=1-g.l/g.L;if(a<=0)return false;x.globalAlpha=a;x.strokeStyle=g.f;x.lineWidth=2.8;x.beginPath();x.moveTo(px,py);x.lineTo(g.x,g.y);x.stroke();return true});
+    x.globalAlpha=1;
+    raf=requestAnimationFrame(trin);
+  }
+  return{
+    start(){if(koer||matchMedia("(prefers-reduced-motion: reduce)").matches)return;koer=true;str();start=sidst=naeste=performance.now();raf=requestAnimationFrame(trin)},
+    stop(){koer=false;cancelAnimationFrame(raf);raketter=[];gnister=[];x.clearRect(0,0,W,H)}
+  };
+})();
+
+function vis(n,fest){
+  let o=null;
+  try{o=JSON.parse(aabn(n))}catch(e){}
+  if(!o||o.ok!==1)return false;
+  pass.replaceChildren($("tpl").content.cloneNode(true));
+  pass.querySelectorAll("[data-k]").forEach(el=>{const v=o[el.dataset.k];if(el.tagName==="A")el.href=v;else el.textContent=v});
+  gaade.style.display="none";
+  pass.classList.add("vis");
+  stregkode();
+  try{localStorage.setItem("invitation-loest",n)}catch(e){}
+  $("afsl").focus({preventScroll:true});
+  scrollTo({top:0,behavior:fest?"smooth":"auto"});
+  fyr.start();
+  if(fest){konfetti();spil()}
+  return true;
+}
+
+function konfetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=$("kon"),x=c.getContext("2d"),d=devicePixelRatio||1;
+  c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);
+  const farver=["#ffb42e","#e0337a","#ffffff","#2a7dbd","#ff8a5c"];
+  const p=Array.from({length:150},()=>({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-(Math.random()*12+4),r:Math.random()*6,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:4+Math.random()*4,f:farver[Math.floor(Math.random()*farver.length)]}));
+  const start=performance.now();
+  (function loop(t){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    for(const q of p){q.vy+=.32;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.f;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore()}
+    if(t-start<4200)requestAnimationFrame(loop);else x.clearRect(0,0,innerWidth,innerHeight);
+  })(start);
+}
+
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=norm(input.value);
+  if(!v)return;
+  if(vis(v,true)){svar.textContent="";return}
+  forkert++;
+  svar.textContent=naer[v]||svarListe[(forkert-1)%svarListe.length];
+  gaade.classList.remove("shake");void gaade.offsetWidth;gaade.classList.add("shake");
+  input.select();
+});
+mere.addEventListener("click",()=>{if(vist<spor.length){vist++;tegn(true)}});
+pass.addEventListener("click",e=>{
+  if(e.target.closest("#melodi")){kilde?stop():spil();return}
+  if(e.target.closest("#hilsen")){
+    const r=$("riv");if(!r||r.classList.contains("revet"))return;
+    r.classList.add("revet");pass.classList.add("revet");rivelyd();
+    setTimeout(()=>{const g=$("bag");if(g)g.focus({preventScroll:true})},1500);
+    return;
+  }
+  if(e.target.closest("#igen")){
+    stop();fyr.stop();
+    try{localStorage.removeItem("invitation-loest")}catch(e){}
+    vist=1;forkert=0;svar.textContent="";input.value="";
+    pass.classList.remove("vis");pass.innerHTML="";gaade.style.display="";tegn(false);
+    scrollTo({top:0});
+  }
+});
+
+tegn(false);
+let gemt=null;
+try{gemt=localStorage.getItem("invitation-loest")}catch(e){}
+if(gemt&&gemt!=="1")vis(gemt,false);
+}
+</script>
+
+</body>
+</html>
