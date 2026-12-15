@@ -212,7 +212,7 @@ const spor=[
   "I Danmark kender du også mit navn fra isdisken: rom og rosiner.",
   "Thomas Helmig har givet mig en hel sang, opkaldt efter mig – og i den siger han godnat til mig."
 ];
-const PASS="1Dhv9yehwTaUPMIOOnNlL0SgnPdPp1OAWV/2hQkedNA4GqPXq/333P9s6zT36x0jyiByjOVlUxqSzUG7xWJ9V9Kj1nmeASliIv7a3Nr1Nj6K88JEXN/kgtgh4jHVhx8093ibJhih5vlFo8pSAbiGtW/1VIHw2gD5HrcDuzeztgXZC1vZHg2d1jVwJw==";
+const PASS=["1Dhv9yehwTaUPMIOOnNlL0SgnPdPp1OAWV/2hQkedNA4GqPXq/333P9s6zT36x0jyiByjOVlUxqSzUG7xWJ9V9Kj1nmeASliIv7a3Nr1Nj6K88JEXN/kgtgh4jHVhx8093ibJhih5vlFo8pSAbiGtW/1VIHw2gD5HrcDuzeztgXZC1vZHg2d1jVwJw==","41kJWMUFnwcXdvgO9YPwy1U5/u1r7f442VGCiz0x1K7lPq/9Kh2gKwpZn+tiva7cxcaMsDw+SRlraFLRRSG8K4euvonhPrAohEvVoTXiIF5SbZQNsm9pvwHgtMVXWSpnJ0TJc3isKXnkD4Ii/sWn3MsmtGbelITCl81nmZCn+PiW0Ze6TrAqV1Zc/Q==","f2MPys1obIN3KM/aYIQaut6u+0EBVzkwSv7APb5+hv6h87K68jmnFU+Cy6V4cmmST66nYIIMG6dK+Z8rQTqKtYno+g03bFawO3Qm3Pr17nCxRFIPts6zYUcUNrj2fqrHWB8mD5l/GII1ufndij0i5Nwc6aySg3UxftFPteGLbNElGOjTW0AOJX9YYg=="];
 const naer={
   sevilla:"Rigtig region! Men tænk på en by helt ude ved stranden.",seville:"Rigtig region! Men tænk på en by helt ude ved stranden.",
   granada:"Rigtig region! Men tænk på en by helt ude ved stranden.",cordoba:"Rigtig region! Men tænk på en by helt ude ved stranden.",
@@ -238,11 +238,11 @@ const gaade=$("gaade"),pass=$("pass"),liste=$("spor"),dots=$("dots"),taeller=$("
 let vist=1,forkert=0;
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zæø]/g,"");
 
-function aabn(n){
+function aabn(n,p){
   let x=0x811c9dc5;
   for(const ch of n){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0}
   if(!x)x=1;
-  const bin=atob(PASS),u=new Uint8Array(bin.length);
+  const bin=atob(p),u=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;u[i]=bin.charCodeAt(i)^(x&255)}
   try{return new TextDecoder("utf-8",{fatal:true}).decode(u)}catch(e){return ""}
 }
@@ -387,8 +387,8 @@ const fyr=(()=>{
 
 function vis(n,fest){
   let o=null;
-  try{o=JSON.parse(aabn(n))}catch(e){}
-  if(!o||o.ok!==1)return false;
+  for(const p of PASS){try{o=JSON.parse(aabn(n,p))}catch(e){o=null}if(o&&o.ok===1)break;o=null}
+  if(!o)return false;
   pass.replaceChildren($("tpl").content.cloneNode(true));
   pass.querySelectorAll("[data-k]").forEach(el=>{const v=o[el.dataset.k];if(el.tagName==="A")el.href=v;else el.textContent=v});
   gaade.style.display="none";
